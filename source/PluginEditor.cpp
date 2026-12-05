@@ -13,7 +13,7 @@ static const juce::uint32 kDetectCol = 0xffb388ff;   // violet
 static const juce::uint32 kReduceCol = 0xffe040fb;   // neon magenta
 static const juce::uint32 kOutputCol = 0xff00e5ff;   // cyan
 
-static const KnobDef kKnobs[13] = {
+static const KnobDef kKnobDefs[13] = {
     { "det_freq",  "DETECT FREQ",   kDetectCol, "The centre of the band where sibilance lives (2-15 kHz). Split-Band mode uses this as its crossover too." },
     { "det_width", "BAND WIDTH",    kDetectCol, "How wide the detection band is, in octaves. Narrow = only the S, wide = more of the high end." },
     { "det_sens",  "SENSITIVITY",   kDetectCol, "Boosts or cuts what the detector hears, in dB. Higher = it reacts to quieter sibilance." },
@@ -28,8 +28,6 @@ static const KnobDef kKnobs[13] = {
     { "out_gain",  "OUTPUT",        kOutputCol, "Level coming out of the plugin, -24 to +24 dB." },
     { "mix",       "DRY/WET",       kOutputCol, "Blend of the original vocal (0%) and the de-essed vocal (100%)." }
 };
-
-static const char* kModeNames[3] = { "Wideband", "Split-Band", "Dynamic EQ" };
 
 static float mapFreq (float f, juce::Rectangle<float> area)
 {
@@ -49,7 +47,7 @@ SibilanceEditor::SibilanceEditor (SibilanceProcessor& p)
 
     for (int i = 0; i < kKnobs; ++i)
     {
-        const auto& d = kKnobs[i];
+        const auto& d = kKnobDefs[i];
         auto& s = knobs[i];
 
         s.setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
